@@ -1,0 +1,151 @@
+---
+title: Integrations and Extensions
+description: Learn how to connect TECOR with third-party tools to enhance your documentation workflow and automate processes.
+---
+
+## Overview
+
+TECOR supports seamless integrations with popular third-party tools. You can automate notifications, import content from external sources, and embed dynamic elements directly into your documents. These features extend TECOR's capabilities, allowing you to build a connected documentation ecosystem without leaving your workflow.
+
+<Callout kind="tip">
+  Start with webhooks for real-time updates, then explore imports and embeds for richer content.
+</Callout>
+
+## Supported Integrations
+
+TECOR integrates natively with several platforms to streamline your documentation processes.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Send document updates and notifications to your Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync repositories, pull requests, and issues with your TECOR docs.
+  </Card>
+  <Card title="Google Workspace" icon="file-text" href="https://workspace.google.com" target="_blank">
+    Import Google Docs and Sheets directly into TECOR spaces.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Connect TECOR to 5000+ apps via no-code automations.
+  </Card>
+  <Card title="Notion" icon="edit-3" href="https://notion.so" target="_blank">
+    Migrate or sync Notion pages effortlessly.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks enable real-time notifications from TECOR events like document updates or space changes. You configure them in your space settings.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to Space Settings > Integrations > Webhooks. Click "New Webhook".
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Select events such as `document.updated` or `space.member_added`. Enter your webhook URL.
+  </Step>
+  <Step title="Add Secret" icon="lock">
+    Generate a signing secret for payload verification.
+  </Step>
+  <Step title="Test" icon="play">
+    Trigger a test event to verify delivery.
+  </Step>
+</Steps>
+
+Verify incoming payloads using this example:
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const crypto = require('crypto');
+  const signature = req.headers['x-tecor-signature'];
+  const expected = crypto.createHmac('sha256', 'YOUR_WEBHOOK_SECRET')
+    .update(JSON.stringify(req.body))
+    .digest('hex');
+  if (signature !== `sha256=${expected}`) {
+    res.status(401).send('Unauthorized');
+  }
+  ```
+  ```python
+  import hmac
+  import hashlib
+  import json
+  from flask import request
+
+  payload = request.data
+  signature = request.headers.get('X-Tecor-Signature')
+  expected = hmac.new(
+    b'YOUR_WEBHOOK_SECRET',
+    payload,
+    hashlib.sha256
+  ).hexdigest()
+  if not hmac.compare_digest(signature, f'sha256={expected}'):
+      return 'Unauthorized', 401
+  ```
+</CodeGroup>
+
+Use these `<ParamField>` components for common webhook parameters:
+
+<ParamField header="X-Tecor-Signature" param-type="string" required="true">
+  HMAC SHA256 signature of the payload.
+</ParamField>
+
+<ParamField body="event" param-type="string" required="true">
+  The event type, e.g., `document.updated`.
+</ParamField>
+
+## Importing Data from External Sources
+
+Import content from GitHub repos or Google Drive to populate your TECOR spaces.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Connect your repo via OAuth.
+
+    <Steps>
+      <Step title="Authorize">
+        In TECOR, go to Imports > GitHub and authorize the app.
+      </Step>
+      <Step title="Select Repo">
+        Choose a repository and branch.
+      </Step>
+      <Step title="Sync">
+        Map Markdown files to documents and import.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Google Docs" icon="file-text">
+    Use the Google Drive API.
+
+    ```javascript
+    // Example using Google Docs API
+    const docs = google.docs({version: 'v1', auth: oAuth2Client});
+    const res = await docs.documents.get({
+      documentId: 'YOUR_DOC_ID'
+    });
+    // Export as Markdown and post to TECOR API
+    ```
+  </Tab>
+</Tabs>
+
+## Embedding External Content
+
+Embed live content like Figma designs or charts directly into documents.
+
+<Expandable title="Advanced Embedding Options" default-open="false">
+  Use iFrames for custom embeds:
+
+  ```html
+  <iframe src="https://api.example.com/embed/widget?key=YOUR_API_KEY" width="100%" height="400"></iframe>
+  ```
+
+  For secure embeds, add `sandbox` attributes and verify origins.
+</Expandable>
+
+<Callout kind="alert">
+  Always validate embedded content sources to prevent security risks. Use TECOR's CSP settings.
+</Callout>
+
+These integrations make TECOR a central hub for your documentation needs. Explore the linked platforms to get started.

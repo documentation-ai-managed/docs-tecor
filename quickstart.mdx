@@ -1,0 +1,138 @@
+---
+title: Quickstart Guide
+description: Set up your TECOR account and create your first documentation space in just a few minutes to start organizing your projects.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Access to your email inbox for confirmation links
+
+<Callout kind="info">
+  No credit card or payment required to get started with TECOR's free tier.
+</Callout>
+
+## Sign Up and Log In
+
+Follow these steps to create your TECOR account.
+
+<Steps>
+  <Step title="Visit Dashboard" icon="globe">
+    Open your browser and navigate to `https://dashboard.example.com`.
+  </Step>
+  <Step title="Create Account" icon="user-plus">
+    Click **Sign Up** and enter your email, password, and display name.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification email from TECOR and click the link.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard and sign in with your credentials.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Email Login" icon="mail">
+    Use your registered email and password.
+  </Tab>
+  <Tab title="Social Login" icon="share-2">
+    Connect with Google or GitHub for faster access.
+  </Tab>
+</Tabs>
+
+## Create Your First Documentation Space
+
+A documentation space organizes all your project docs in one place.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Space** in the top-right corner.
+  </Step>
+  <Step title="Name and Configure" icon="edit-3">
+    Enter a name like `My Project Docs`, select a template (e.g., "Software"), and choose visibility (Private/Public).
+  </Step>
+  <Step title="Launch Space" icon="rocket">
+    Click **Create**. Your space opens with a welcome page.
+  </Step>
+</Steps>
+
+## Add and Structure Initial Documents
+
+Populate your space with content.
+
+<Steps>
+  <Step title="Add Page" icon="file-plus">
+    In the space sidebar, click **New Page** and name it `Getting Started`.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the editor to add markdown text, headings, and lists.
+  </Step>
+  <Step title="Organize Hierarchy" icon="layers">
+    Drag pages in the sidebar to create folders like `/docs/introduction` and `/docs/api`.
+  </Step>
+</Steps>
+
+Here is a basic markdown structure example:
+
+<CodeGroup tabs="Markdown,HTML">
+  ```markdown
+  # Introduction
+
+  Welcome to your docs.
+
+  ## Quick Links
+  - [API Reference](/api)
+  - [Changelog](/changelog)
+  ```
+  ```html
+  <h1>Introduction</h1>
+  <p>Welcome to your docs.</p>
+  <h2>Quick Links</h2>
+  <ul>
+    <li><a href="/api">API Reference</a></li>
+    <li><a href="/changelog">Changelog</a></li>
+  </ul>
+  ```
+</CodeGroup>
+
+## Basic Navigation Overview
+
+Explore the TECOR interface using these key areas:
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="menu" href="#sidebar">
+    Pages, folders, and search.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Real-time markdown preview.
+  </Card>
+  <Card title="Publish" icon="globe" href="#publish">
+    Deploy to custom domain.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Navigation Tips" default-open="false">
+
+- Use `/` for global search
+- `Cmd/Ctrl + K` opens quick switcher
+- Pin frequently used spaces
+
+</Expandable>
+
+<Callout kind="tip">
+  Customize your dashboard theme in **Settings > Appearance** for better productivity.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with teams and roles.
+  </Card>
+  <Card title="Customization" icon="settings" href="/configuration">
+    Configure SEO, themes, and integrations.
+  </Card>
+</Columns>

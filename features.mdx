@@ -1,0 +1,128 @@
+---
+title: Core Features
+description: Explore the essential capabilities of TECOR that enable seamless documentation management and team collaboration.
+---
+
+## Overview
+
+TECOR empowers you to manage project documentation efficiently. You create, edit, version, search, and collaborate on docs with intuitive tools. These core features streamline workflows for teams of all sizes.
+
+Key capabilities include a rich editor for content creation, automatic version history for tracking changes, powerful search with tags for quick discovery, and real-time collaboration through comments and sharing.
+
+## Feature Overview
+
+<Columns cols={2}>
+  <Card title="Document Creation & Editing" icon="edit-3" href="#document-creation">
+    Build rich documents with Markdown support, embeds, and live previews.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track every change with full history, diffs, and easy restores.
+  </Card>
+  <Card title="Search & Tagging" icon="search" href="#search-tagging">
+    Find content instantly using full-text search and custom tags.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Comment, share, and co-edit docs securely with your team.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Start building documentation quickly with TECOR's editor.
+
+<Steps>
+  <Step title="Create a New Document" icon="plus">
+    Navigate to your workspace and click `New Document`. Choose a template or start blank.
+
+    ```bash
+    tecor docs create "My Project Guide" --template=markdown
+    ```
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the WYSIWYG editor or switch to Markdown mode. Embed images, code blocks, and diagrams.
+  </Step>
+  <Step title="Preview and Publish" icon="eye">
+    Preview changes live, then publish to make it available.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable real-time previews by toggling `Live Preview` in editor settings for faster iteration.
+</Callout>
+
+## Version Control and History Tracking
+
+TECOR automatically saves versions on every edit. View diffs and revert as needed.
+
+<Tabs>
+  <Tab title="View History" icon="clock">
+    ```javascript
+    const history = await tecor.docs.getHistory('doc-id');
+    console.log(history.versions); // Array of version objects
+    ```
+  </Tab>
+  <Tab title="Revert Version" icon="undo">
+    ```javascript
+    await tecor.docs.revert('doc-id', 'version-sha');
+    console.log('Reverted to previous version');
+    ```
+  </Tab>
+</Tabs>
+
+## Search Functionality and Tagging System
+
+Search across all documents with advanced filters. Add tags for organization.
+
+```javascript
+const results = await tecor.search({
+  query: 'authentication',
+  tags: ['api', 'security']
+});
+console.log(results.hits); // Matched documents
+```
+
+Use tags like `api`, `guide`, or `deprecated` to categorize content.
+
+<Expandable title="Advanced Search Filters" default-open="false">
+  Filter by date range, author, or status:
+
+  ```javascript
+  const advancedResults = await tecor.search({
+    query: 'user management',
+    after: '2024-01-01',
+    author: 'team-lead'
+  });
+  ```
+</Expandable>
+
+## Collaboration Features
+
+Invite team members to comment and co-edit. Share public links for external reviews.
+
+```mermaid
+sequenceDiagram
+    You->>Editor: Create doc
+    Editor->>Team: Notify collaborators
+    Team->>Editor: Add comments
+    Editor->>You: Real-time updates
+```
+
+<Callout kind="info">
+  Permissions control access: `view`, `comment`, `edit`, or `admin`.
+</Callout>
+
+Protect sensitive docs with role-based access.
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first workspace.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Integrate programmatically.
+  </Card>
+  <Card title="Advanced Guides" icon="book-open" href="/help-center">
+    Dive deeper into customization.
+  </Card>
+</Columns>

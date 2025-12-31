@@ -1,0 +1,117 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features released in TECOR to stay informed on platform enhancements.
+---
+
+## Recent Updates
+
+Stay current with TECOR's evolution. You access the most recent releases below, organized by version. Each update highlights new features, improvements, bug fixes, and breaking changes where applicable.
+
+<Update label="2024-10-15" description="v1.5.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for documentation pages, enabling multiple users to edit simultaneously with live cursors and conflict resolution.
+- Introduced version history with diff views, so you compare changes across revisions easily.
+- Integrated search indexing for custom documentation spaces, supporting full-text queries across all projects.
+
+## Improvements
+
+- Enhanced page rendering performance by `>30%` for large documentation trees.
+- Updated the editor with new Markdown shortcuts, including `Ctrl+K` for quick links.
+
+## Bug Fixes
+
+- Resolved sync issues when switching between documentation spaces.
+- Fixed export failures for pages with embedded images.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.4.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched custom themes for documentation spaces using your brand color `#3B82F6`.
+- Added webhook support for automatic deployments on documentation updates.
+
+## Improvements
+
+- Streamlined the project import process from GitHub repositories.
+
+## Bug Fixes
+
+- Corrected navigation menu collapse on mobile devices.
+- Patched authentication token refresh loops in long sessions.
+
+<CodeGroup tabs="JavaScript,cURL">
+````javascript
+// Example webhook payload for new doc updates
+const payload = {
+  event: "doc.updated",
+  spaceId: "your-space-id",
+  changes: ["title", "content"]
+};
+````
+````bash
+curl -X POST https://your-webhook-url.com/tecor \
+  -H "Content-Type: application/json" \
+  -d '{"event":"doc.updated","spaceId":"your-space-id"}'
+````
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.3.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy YAML frontmatter parsing; migrate to new schema.
+
+## New Features
+
+- Introduced documentation analytics dashboard tracking views and edits.
+- Added API endpoints for programmatic space management.
+
+## Bug Fixes
+
+- Fixed cross-browser compatibility issues in the editor.
+- Resolved permission errors for guest collaborators.
+
+</Update>
+
+## Stay Informed
+
+<Callout kind="tip">
+Subscribe to TECOR's GitHub releases or join the newsletter to receive update notifications directly. You enable email alerts in your account settings.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="GitHub Releases" icon="github" href="https://github.com/tecor/docs/releases" target="_blank" cta="View All">
+    Track every commit and release.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Explore new endpoints from v1.3.0.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with the latest features.
+  </Card>
+</Columns>
+
+## Upcoming Features
+
+<Expandable title="Preview: What's Next" default-open="false">
+
+You see early previews of features in development. These undergo changes before release.
+
+<Tabs>
+  <Tab title="Q4 2024" icon="calendar">
+    - AI-assisted content generation for docs.
+    - Multi-language support for documentation spaces.
+  </Tab>
+  <Tab title="Q1 2025" icon="zap">
+    - Advanced search with semantic matching.
+    - Integration with external CMS platforms.
+  </Tab>
+</Tabs>
+
+</Expandable>
